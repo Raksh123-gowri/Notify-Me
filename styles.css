@@ -1,0 +1,453 @@
+/* --- Base Styles & Reset --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #fffbeb, #ffedd5);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #334155;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Layout Container --- */
+.app-container {
+    width: 100%;
+    max-width: 1024px;
+    height: 90vh;
+    background-color: #ffffff;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    border-radius: 24px;
+    border: 1px solid #ffedd5;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Utilities & Buttons --- */
+.btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: #f59e0b;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #d97706;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* --- MODULE 1: Auth Screen Styles --- */
+.auth-viewport {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.auth-logo {
+    width: 72px;
+    height: 72px;
+    background-color: #f59e0b;
+    color: #ffffff;
+    border-radius: 20px;
+    font-size: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.3);
+}
+
+.auth-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+}
+
+.auth-header p {
+    color: #64748b;
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 4px #fef3c7;
+}
+
+.demo-notice {
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 24px;
+}
+
+/* --- Core Application Shell --- */
+.main-viewport {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.app-header {
+    background-color: #ffffff;
+    border-b: 1px solid #e2e8f0;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: justify;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-logo {
+    width: 40px;
+    height: 40px;
+    background-color: #f59e0b;
+    color: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.header-brand h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile-info {
+    text-align: right;
+}
+
+.profile-name {
+    font-weight: 600;
+    color: #0f172a;
+    text-transform: capitalize;
+    font-size: 15px;
+}
+
+.profile-status {
+    font-size: 12px;
+    color: #d97706;
+    font-weight: 500;
+}
+
+.btn-logout {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: #f1f5f9;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-logout:hover {
+    background-color: #fee2e2;
+    color: #ef4444;
+}
+
+/* --- Workspace Layout Splitter --- */
+.workspace {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* --- Sidebar Column --- */
+.sidebar {
+    width: 320px;
+    border-r: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-right: 1px solid #e2e8f0;
+}
+
+.search-box {
+    padding: 16px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.search-wrapper {
+    position: relative;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 12px 16px 12px 40px;
+    background-color: #f1f5f9;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-wrapper input:focus {
+    background-color: #ffffff;
+    border-color: #f59e0b;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+}
+
+.notes-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+.notes-list::-webkit-scrollbar {
+    width: 5px;
+}
+.notes-list::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* Note Item Dynamic Nodes */
+.note-card {
+    padding: 16px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+}
+
+.note-card:hover {
+    border-color: #f59e0b;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.note-card.active {
+    background-color: #fef3c7;
+    border-color: #f59e0b;
+}
+
+.note-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.note-card p {
+    font-size: 13px;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 8px;
+}
+
+.note-card span {
+    font-size: 11px;
+    color: #94a3b8;
+    background-color: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.sidebar-footer {
+    padding: 16px;
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* --- Workspace Detail View --- */
+.editor-pane {
+    flex: 1;
+    background-color: #ffffff;
+    position: relative;
+    height: 100%;
+}
+
+.empty-state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    color: #94a3b8;
+}
+
+.empty-icon {
+    font-size: 56px;
+    color: #e2e8f0;
+    margin-bottom: 16px;
+}
+
+.empty-state h3 {
+    color: #475569;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.empty-state p {
+    font-size: 14px;
+    max-width: 280px;
+    line-height: 1.5;
+}
+
+.note-workspace {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+}
+
+.workspace-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #94a3b8;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-delete:hover {
+    color: #b91c1c;
+}
+
+.input-title {
+    width: 100%;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    border: none;
+    outline: none;
+    margin-bottom: 16px;
+}
+
+.input-title::placeholder, .textarea-content::placeholder {
+    color: #cbd5e1;
+}
+
+.textarea-content {
+    width: 100%;
+    flex: 1;
+    font-size: 16px;
+    color: #475569;
+    border: none;
+    outline: none;
+    resize: none;
+    line-height: 1.6;
+}

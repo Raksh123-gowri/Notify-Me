@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notebook • Keep Your Thoughts</title>
+    <!-- Font Awesome for sleek iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="app" class="app-container">
+        
+        <!-- MODULE 1: Auth Screen -->
+        <div id="auth-screen" class="auth-viewport">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <i class="fas fa-sticky-note"></i>
+                    </div>
+                    <h1>Notebook</h1>
+                    <p>Capture ideas, store notes, stay sharp.</p>
+                </div>
+
+                <div class="auth-form">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input id="login-username" type="text" placeholder="Enter demo username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input id="login-password" type="password" placeholder="••••••••">
+                    </div>
+                    <button onclick="login()" class="btn btn-primary btn-block">
+                        Sign In / Access Demo
+                    </button>
+                </div>
+                <p class="demo-notice">Enter any username/password to get started</p>
+            </div>
+        </div>
+
+        <!-- MAIN APPLICATION (Hidden by default) -->
+        <div id="main-app" class="main-viewport hidden">
+            
+            <!-- Header & Profile Component -->
+            <header class="app-header">
+                <div class="header-brand">
+                    <div class="header-logo">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h2>Notebook</h2>
+                </div>
+                
+                <!-- Profile Area -->
+                <div class="header-profile">
+                    <div class="profile-info">
+                        <p id="welcome-user" class="profile-name"></p>
+                        <p class="profile-status">Standard Account</p>
+                    </div>
+                    <button onclick="logout()" class="btn-logout" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- App Workspace Wrapper -->
+            <div class="workspace">
+                
+                <!-- Left Sidebar: Note List & Search -->
+                <aside class="sidebar">
+                    <!-- MODULE 4: Search Bar Component -->
+                    <div class="search-box">
+                        <div class="search-wrapper">
+                            <input id="search-input" oninput="renderNotes()" type="text" placeholder="Search notes by keyword...">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Notes List Element -->
+                    <div id="notes-list" class="notes-list">
+                        <!-- Populated dynamically via JavaScript -->
+                    </div>
+
+                    <!-- Sidebar Footer Control -->
+                    <div class="sidebar-footer">
+                        <button onclick="createNewNote()" class="btn btn-primary btn-block">
+                            <i class="fas fa-plus"></i> New Note
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Right Pane: MODULE 2 & MODULE 3 - Workspace Detail View -->
+                <main class="editor-pane">
+                    <div id="empty-state" class="empty-state">
+                        <i class="far fa-sticky-note empty-icon"></i>
+                        <h3>No Note Selected</h3>
+                        <p>Select an existing note from the sidebar or build a brand new one to start writing ideas.</p>
+                    </div>
+
+                    <div id="note-workspace" class="note-workspace hidden">
+                        <!-- Top Active Controls -->
+                        <div class="workspace-meta">
+                            <span id="note-timestamp"><i class="far fa-clock"></i> Not Saved</span>
+                            <button onclick="deleteCurrentNote()" class="btn-delete">
+                                <i class="fas fa-trash-alt"></i> Delete Note
+                            </button>
+                        </div>
+                        
+                        <!-- Auto-updating Note Input Elements -->
+                        <input id="note-title" oninput="autoSaveNote()" type="text" class="input-title" placeholder="Untitled Note">
+                        <textarea id="note-content" oninput="autoSaveNote()" class="textarea-content" placeholder="Start typing your content here..."></textarea>
+                    </div>
+                </main>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
